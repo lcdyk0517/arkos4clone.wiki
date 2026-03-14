@@ -126,7 +126,21 @@ This is an excellent Drastic emulator. Here are the shortcuts:
 
 ---
 
-## 6. Thoughts on R36S Clone Devices
+## 6. How to Reset RetroArch/PPSSPP Button Mapping
+
+**Q:** I accidentally messed up the button configuration. How do I restore the default mapping?
+
+**A:** If you've accidentally scrambled your button configuration, simply:
+1. Power off the device
+2. Enter the `/boot` partition
+3. Delete the `.console` file
+4. Power on again
+
+The button mapping will be restored to defaults after reboot.
+
+---
+
+## 7. Thoughts on R36S Clone Devices
 
 ### When to Keep the Device
 
