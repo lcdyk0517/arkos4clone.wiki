@@ -1,0 +1,145 @@
+# ArkOS4Clone Wiki
+
+## 1. What is the ArkOS4Clone Project?
+
+The original goal of this project was to enable a range of R36S devices and XiFan-branded hardware to achieve the same level of compatibility with ArkOS as the RG351MP.
+
+In the beginning, it was far from perfect—there was only a single DTS reverse-engineered from the 5.10 kernel, and even that had numerous issues. After countless iterations, the project eventually reached a stable state. During that period, I barely touched any user-space components, keeping everything aligned with upstream.
+
+Later on, some devices (such as XGB36 and XF28) that use single-joystick configurations with one ADC channel per axis differed from clone devices that use a multiplexed single-channel approach, causing mapping issues on certain hardware. I subsequently adjusted the drivers so that all devices report unified values—specifically, the odroidgo3 values.
+
+After so many iterations, this project has evolved beyond just adapting ArkOS for clone devices—it's now about enabling ArkOS support for a wider range of hardware. Additionally, since ArkOS has been archived, I will continue to update emulators (PPSSPP, RetroArch, etc.) whenever possible.
+
+---
+
+## 2. What Work Was Done to Make ArkOS4Clone Run Perfectly?
+
+### 2.1 Driver Patches
+
+#### 2.1.1 Adjusted odroidgo3 to use amux-channel-mapping for axis mapping
+
+#### 2.1.2 Codec Driver Adjustments
+
+- Added support for amplifier control nodes
+- Fixed proper audio muting
+
+#### 2.1.3 New LED Driver
+
+- Unified management of all LEDs
+- Reverse-engineered r36ultrav2, mcu_led, and ws2812 projects
+- Open-sourced joyled control support
+
+#### 2.1.4 RK915 Driver Fix
+
+- Fixed the RK915 driver from BSP 5.10
+- Made it work perfectly on the 4.4 kernel
+
+#### 2.1.5 Battery Charging Driver Port
+
+- As is well known, ArkOS would display an abnormally high battery percentage immediately after plugging in the charger, even at 0%
+- Reverse-ported the battery charging driver from BSP 6.1
+- Everything works normally in my testing
+
+#### 2.1.6 EmulationStation Modifications
+
+- Added personal feature preferences
+- Moved emulator settings to each emulator's interface—press Select to access (personal preference)
+
+---
+
+## 3. Why Can Some Devices Turn Off LEDs While Others Can Only Toggle?
+
+| Device Type          | LED Control                           | Reason                                                       |
+| -------------------- | ------------------------------------- | ------------------------------------------------------------ |
+| Clone series devices | ✅ Individual control of red/blue LEDs | Hardware supports independent control                        |
+| Original R36S series | ⚠️ Can only toggle, cannot turn off    | Hardware limitation: enable pin is permanently active after power-on, users can only perform chip selection |
+
+---
+
+## 4. Why Do V20 Motherboard Users Only See 650MB After Flashing ArkOS4Clone?
+
+Many users have asked this question.
+
+**The Reality:**
+
+- Manufacturers, to cut costs, used memory chips with bad blocks masked out—actual usable memory is only around 750MB
+- The original EE firmware displaying 965MB is fake, and not even convincingly so
+- RetroArch's notification feature includes a memory usage display that shows the true memory size
+
+**Tip:** After a reset, these units may show 1200MB.
+
+**Recommendation:** If you've purchased such a device and can get a refund, please do so.
+
+---
+
+## 5. Emulator Button Mapping
+
+There are simply too many devices to maintain individually, so I've compiled a summary of button mappings.
+
+### 5.1 RetroArch / RetroArch32
+
+| Shortcut    | Function     |
+| ----------- | ------------ |
+| Select + X  | Open Menu    |
+| Select + Y  | Show FPS     |
+| Select + R1 | Fast Forward |
+| Select + R2 | Save State   |
+| Select + L2 | Load State   |
+
+> Since some devices lack an FN key, I've switched to using Select. If you prefer using FN as your hotkey, you can change this in RetroArch settings. All buttons on all supported devices are fully functional.
+
+### 5.2 PPSSPP
+
+| Shortcut     | Function  |
+| ------------ | --------- |
+| R3 / L2 + R2 | Open Menu |
+
+> Once the menu is open, you can remap buttons however you like.
+
+### 5.3 Drastic-KK
+
+This is an excellent Drastic emulator. Here are the shortcuts:
+
+| Shortcut   | Function                                |
+| ---------- | --------------------------------------- |
+| Select + Y | Open mini menu (very convenient)        |
+| Select + B | Toggle dual-screen/single-screen layout |
+| Select + X | Open main menu                          |
+
+> After booting, press Select+B once, then Select+Y to access most settings. There's plenty more to discover on your own!
+
+### 5.4 Global Hotkeys
+
+| Device Type            | Global Hotkey |
+| ---------------------- | ------------- |
+| Devices with FN key    | FN            |
+| Devices without FN key | Select        |
+
+**Global Hotkey Functions:**
+
+| Shortcut                  | Function           |
+| ------------------------- | ------------------ |
+| Hotkey + D-Pad Left/Right | Volume Control     |
+| Hotkey + D-Pad Up/Down    | Brightness Control |
+
+> All other emulator buttons follow the RG351MP defaults. I trust that R36S users, once they can access the menu, will be able to configure buttons to their liking.
+
+---
+
+## 6. Thoughts on R36S Clone Devices
+
+### When to Keep the Device
+
+| Situation                                                    | Recommendation  |
+| ------------------------------------------------------------ | --------------- |
+| Bought a 1GB clone at the same price as original R36S, with decent buttons and joystick | ✅ Worth keeping |
+| Bought a 1GB clone at a very low price, buttons/joystick not great but acceptable | ✅ Worth keeping |
+
+### When to Request a Refund
+
+| Situation                                                    | Recommendation   |
+| ------------------------------------------------------------ | ---------------- |
+| Paid more than original R36S price and not satisfied with anything | ❌ Request refund |
+| Purchased a 512MB clone R36S                                 | ❌ Request refund |
+| Allwinner A33 clone device                                   | ❌ Request refund |
+| GB350 clone device                                           | ❌ Request refund |
