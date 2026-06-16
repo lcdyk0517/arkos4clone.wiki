@@ -56,7 +56,60 @@ After so many iterations, this project has evolved beyond just adapting ArkOS fo
 
 ---
 
-## 4. Why Do V20 Motherboard Users Only See 650MB After Flashing ArkOS4Clone?
+## 4. Power LED Logic
+
+The Arkos4Clone power LEDs come in two hardware variants, each with different display logic for charging and non-charging states.
+
+### 4.1 Dual-Color LED (Original R36S Series)
+
+The original R36S uses a single-GPIO dual-color LED (arkos4clone-led) that switches between red and blue via level control.
+
+#### Charging
+Charging state forces charging logic regardless of user settings:
+
+| State | Dual-Color LED |
+|-------|---------------|
+| Charging | Red (on) |
+| Full | Blue (on) |
+
+#### Not Charging
+LED display is controlled by ES (EmulationStation) settings. Users can choose the LED color (red/blue/off) from the ES interface.
+
+### 4.2 Independent Red/Blue LEDs (All Clone Devices)
+
+Clone devices use two independent GPIOs to control red (led-red) and blue (led-blue) LEDs separately.
+
+#### Charging
+Charging state forces charging logic regardless of user settings:
+
+| State | Red LED (led-red) | Blue LED (led-blue) |
+|-------|------------------|--------------------|
+| Charging | On | Off |
+| Full | Off | On |
+
+#### Not Charging
+Only manual ES settings take effect. Users can independently control red/blue LEDs—the two are independent of each other.
+
+### 4.3 Priority
+
+| Priority | Condition | Description |
+|----------|-----------|-------------|
+| Highest | Charging / Full | Forces charging indicator logic, ignores user settings |
+| Medium | Not charging + battery threshold > 0 | Color determined by comparing battery level to threshold |
+| Lowest | Not charging + battery threshold = 0 | User-controlled (ES settings apply) |
+
+> **Battery threshold:** Each power LED has its own independent threshold (0 or 10-90). Setting it to 0 disables threshold mode and restores user control; when set to a non-zero value, the driver automatically controls the LED based on whether the battery level is above or below the threshold.
+
+### 4.4 Suspend & Resume
+
+| State | LED Behavior |
+|-------|-------------|
+| Suspend | All power LEDs turn on to indicate the device is in standby, not fully powered off |
+| Resume | Automatically restores user logic (charging logic, threshold mode, or user mode as appropriate) |
+
+---
+
+## 5. Why Do V20 Motherboard Users Only See 650MB After Flashing ArkOS4Clone?
 
 Many users have asked this question.
 
@@ -72,11 +125,11 @@ Many users have asked this question.
 
 ---
 
-## 5. Emulator Button Mapping
+## 6. Emulator Button Mapping
 
 There are simply too many devices to maintain individually, so I've compiled a summary of button mappings.
 
-### 5.1 RetroArch / RetroArch32
+### 6.1 RetroArch / RetroArch32
 
 | Shortcut    | Function     |
 | ----------- | ------------ |
@@ -88,7 +141,7 @@ There are simply too many devices to maintain individually, so I've compiled a s
 
 > Since some devices lack an FN key, I've switched to using Select. If you prefer using FN as your hotkey, you can change this in RetroArch settings. All buttons on all supported devices are fully functional.
 
-### 5.2 PPSSPP
+### 6.2 PPSSPP
 
 | Shortcut     | Function  |
 | ------------ | --------- |
@@ -96,7 +149,7 @@ There are simply too many devices to maintain individually, so I've compiled a s
 
 > Once the menu is open, you can remap buttons however you like.
 
-### 5.3 Drastic-KK
+### 6.3 Drastic-KK
 
 This is an excellent Drastic emulator. Here are the shortcuts:
 
@@ -108,7 +161,7 @@ This is an excellent Drastic emulator. Here are the shortcuts:
 
 > After booting, press Select+B once, then Select+Y to access most settings. There's plenty more to discover on your own!
 
-### 5.4 Global Hotkeys
+### 6.4 Global Hotkeys
 
 | Device Type            | Global Hotkey |
 | ---------------------- | ------------- |
@@ -126,7 +179,7 @@ This is an excellent Drastic emulator. Here are the shortcuts:
 
 ---
 
-## 6. How to Reset RetroArch/PPSSPP Button Mapping
+## 7. How to Reset RetroArch/PPSSPP Button Mapping
 
 **Q:** I accidentally messed up the button configuration. How do I restore the default mapping?
 
@@ -140,7 +193,7 @@ The button mapping will be restored to defaults after reboot.
 
 ---
 
-## 7. Thoughts on R36S Clone Devices
+## 8. Thoughts on R36S Clone Devices
 
 ### When to Keep the Device
 
