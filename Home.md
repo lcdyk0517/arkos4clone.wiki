@@ -65,14 +65,26 @@ Compared to the upstream dArkOS project, dArkOS4Clone differs in the following w
 
 #### 2.1.5 Battery Charging Driver Port
 
-- As is well known, ArkOS would display an abnormally high battery percentage immediately after plugging in the charger, even at 0%
-- Reverse-ported the battery charging driver from BSP 6.1
-- Everything works normally in my testing
+- ~~As is well known, ArkOS would display an abnormally high battery percentage immediately after plugging in the charger, even at 0%~~
+- ~~Reverse-ported the battery charging driver from BSP 6.1~~
+- ~~Everything works normally in my testing~~
+- The BSP 6.1 battery driver still had issues under certain circumstances. To address this, the driver has been adjusted to incorporate a hybrid algorithm, ensuring more accurate battery level display during both charging and discharging. If you are not confident in the modified battery driver, you can still switch to the "original" version, which is identical to the battery driver in ArkOS R3XS.
 
 #### 2.1.6 EmulationStation Modifications
 
 - Added personal feature preferences
 - Moved emulator settings to each emulator's interface—press Select to access (personal preference)
+
+### 2.2 U-Boot Adjustments
+
+- Adjusted U-Boot to support various screen resolutions
+- Fixed the issue where connecting a charger while powered off would immediately boot the device
+
+### 2.3 Device Detection (console-detect)
+
+- This project heavily relies on the [console-detect](https://github.com/lcdyk0517/console-detect) program to retrieve device-specific information
+- The detection logic reads `/boot/boot.ini` to obtain the device name for processing
+- **Important**: Do not arbitrarily modify the DTB name, as this may cause the system to default your device to R36S
 
 ---
 
