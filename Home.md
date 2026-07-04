@@ -10,6 +10,35 @@ Later on, some devices (such as XGB36 and XF28) that use single-joystick configu
 
 After so many iterations, this project has evolved beyond just adapting ArkOS for clone devices—it's now about enabling ArkOS support for a wider range of hardware. Additionally, since ArkOS has been archived, I will continue to update emulators (PPSSPP, RetroArch, etc.) whenever possible.
 
+### Comparison with ArkOS R3XS Final Release
+
+Compared to the final release of ArkOS R3XS, ArkOS4Clone adds the following features and improvements:
+
+1. **Broader device support**: Added support for a wider range of hardware devices.
+2. **Extended Wi-Fi driver support**: Integrated additional Wi-Fi drivers for better compatibility.
+3. **Adaptive resolution for 351Files**: Adjusted 351Files to automatically adapt to various screen resolutions.
+4. **Enhanced SDL2 rotation in retrorun**: Modified retrorun to support more SDL2 rotation options.
+5. **Adaptive device rotation in RetroArch (32)**: Adjusted RetroArch (32-bit) to support automatic device rotation, and updated to the latest version.
+6. **FbneoPlus core with IPS support**: Added the FbneoPlus core, which supports IPS patches.
+7. **ONS standalone emulator**: Added support for the ONS standalone emulator.
+8. **PYMO standalone emulator**: Added support for the PYMO standalone emulator.
+9. **Drastic-KK standalone emulator**: Added support for the Drastic-KK standalone emulator.
+10. **Updated PPSSPP standalone emulator**: Updated the PPSSPP standalone emulator to the latest version.
+11. **Updated ScummVM version**: Updated ScummVM to a newer version.
+12. **Updated Flycast standalone emulator with bilingual menu**: Updated the Flycast standalone emulator and added Chinese/English menu support.
+13. **Added Flycast-2022 standalone emulator**: Added the Flycast-2022 standalone emulator with Chinese/English menu support.
+14. **Adjusted ogage hotkey logic**: For devices with an FN key, FN is used as the hotkey; for devices without an FN key, Select is used as the hotkey.
+15. **Added cheat support for PS core**: Added cheat support (in Chinese) for the PlayStation core.
+16. **Added gpsp_mod core**: Added the gpsp_mod core, which supports mgba cheat logic and ezode vibration for games.
+
+### dArkOS4Clone vs Upstream
+
+Compared to the upstream dArkOS project, dArkOS4Clone differs in the following ways:
+
+- **Emulator update injection removed**: dArkOS4Clone removes the emulator update injection mechanism to keep emulator versions consistent with upstream.
+- **RetroArch and retrorun binaries replaced**: Due to device rotation handling requirements, RetroArch and retrorun binaries must be replaced with those from my repository. Corresponding patches are provided for users to compile and build themselves.
+- **Testing and refinement needed**: dArkOS4Clone requires more testing and adjustments. Due to limited personal time, further improvements will be made as time permits. Contributions via pull requests are welcome.
+
 ---
 
 ## 2. What Work Was Done to Make ArkOS4Clone Run Perfectly?
