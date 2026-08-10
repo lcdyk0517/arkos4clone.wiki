@@ -1,5 +1,9 @@
 # ArkOS4Clone Wiki
 
+**Quick Links:** [Installation Guide](Installation.md) | [Supported Devices](#2-supported-devices) | [Technical Details](Technical.md) | [Contributing](Contributing.md)
+
+---
+
 ## 1. What is the ArkOS4Clone Project?
 
 The original goal of this project was to enable a range of R36S devices and XiFan-branded hardware to achieve the same level of compatibility with ArkOS as the RG351MP.
