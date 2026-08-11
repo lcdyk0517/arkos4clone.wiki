@@ -170,7 +170,7 @@ Compared to the final release of ArkOS R3XS, ArkOS4Clone adds the following feat
 |--------|------|--------------|-------|
 | K36 (Origin Panel) | `480P` | `consoles/k36/` | |
 
-### Ambernic
+### Anbernic
 
 | Device | Logo | Config Files | Notes |
 |--------|------|--------------|-------|
