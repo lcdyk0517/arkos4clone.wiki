@@ -271,6 +271,7 @@ Compared to the final release of ArkOS R3XS, ArkOS4Clone adds the following feat
 | XF45V | `768P` | `consoles/xf45v/` | Thanks to XiFan |
 | DC45V | `768P` | `consoles/dc45v/` | Thanks to XiFan |
 | RF45V | `768P` | `consoles/rf45v/` | Thanks to XiFan |
+| RF45H | `768P` | `consoles/rf45h/` | Thanks to XiFan |
 | RF55H | `720x1280P-90` | `consoles/rf55h/` | Thanks to XiFan |
 
 ### Other Devices
