@@ -285,6 +285,7 @@ Compared to the final release of ArkOS R3XS, ArkOS4Clone adds the following feat
 | U8 | `480P5-3` | `consoles/u8/` | Thanks to Mr.Yin |
 | U8 V2 | `480P5-3` | `consoles/u8-v2/` | |
 | RG36 | `480P` | `consoles/rg36/` | |
+| RG36Pro | `480P` | `consoles/rg36pro/` | |
 | R40S | `480P5-3` | `consoles/r40s/` | Thanks to Miss.Ding |
 | R39S | `480P5-3` | `consoles/r40s/` | |
 
