@@ -257,7 +257,9 @@ Compared to the final release of ArkOS R3XS, ArkOS4Clone adds the following feat
 |--------|------|--------------|-------|
 | Mymini | `480P` | `consoles/mymini/` | Thanks to XiFan |
 | Mini40 | `720P` | `consoles/mini40/` | Thanks to XiFan |
-| R36Max | `720P` | `consoles/r36max/` | Thanks to XiFan |
+| R36Max Type1 | `720P` | `consoles/r36max type1/` | Thanks to XiFan |
+| R36Max Type2 | `720P` | `consoles/r36max type2/` | Thanks to XiFan |
+| R36Max Type3 | `720P` | `consoles/r36max type3/` | Thanks to XiFan |
 | R36Pro | `480P` | `consoles/r36pro/` | Thanks to XiFan |
 | XF35H | `480P` | `consoles/xf35h/` | Thanks to XiFan |
 | RF35H | `480P` | `consoles/rf35h/` | Thanks to XiFan |
