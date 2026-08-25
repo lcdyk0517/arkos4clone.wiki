@@ -1,6 +1,6 @@
 # ArkOS4Clone Wiki
 
-**Quick Links:** [Installation Guide](Installation.md) | [Supported Devices](#2-supported-devices) | [Technical Details](Technical.md) | [Contributing](Contributing.md)
+**Quick Links:** [Installation Guide](Installation.md)| [Community-Apps](Community-Apps.md) | [Supported Devices](#2-supported-devices) | [Technical Details](Technical.md) | [Contributing](Contributing.md)
 
 ---
 
@@ -323,7 +323,21 @@ Compared to the final release of ArkOS R3XS, ArkOS4Clone adds the following feat
 - ~~As is well known, ArkOS would display an abnormally high battery percentage immediately after plugging in the charger, even at 0%~~
 - ~~Reverse-ported the battery charging driver from BSP 6.1~~
 - ~~Everything works normally in my testing~~
-- The BSP 6.1 battery driver still had issues under certain circumstances. To address this, the driver has been adjusted to incorporate a hybrid algorithm, ensuring more accurate battery level display during both charging and discharging. If you are not confident in the modified battery driver, you can still switch to the "original" version, which is identical to the battery driver in ArkOS R3XS.
+- ~~The BSP 6.1 battery driver still had issues under certain circumstances. To address this, the driver has been adjusted to incorporate a hybrid algorithm, ensuring more accurate battery level display during both charging and discharging. If you are not confident in the modified battery driver, you can still switch to the "original" version, which is identical to the battery driver in ArkOS R3XS.~~
+##### Based on the original rk817_battery driver from kernel 4.4.189, completely refactored with the following enhancements to display battery capacity more accurately:
+    - 3.1.5.1 Hybrid Battery Algorithm (Hybrid)
+        - **Dynamic blending**: Combines coulomb counting (short-term accuracy) with voltage-based estimation (long-term stability) using weighted fusion.
+        - **Zone‑optimized calibration**: In the SOC 20%~80% voltage plateau region, performs a light calibration every 30 minutes; below 20% or above 80%, recalibrates every 15 minutes to correct drift.
+    - 3.1.5.2 Intelligent Full‑Charge Detection
+        - **Peak dwell**: Requires the charging voltage to remain stable within a ±30 mV window at the peak for **15 minutes** before considering the battery fully charged, solving the "stuck at 99%" problem.
+        - **Timeout override**: If the charging current stays below 150 mA while at 99% for more than 20 minutes, forces the SOC to 100%.
+    - 3.1.5.3 Voltage Anchor Self‑Learning and Persistence
+        - Dynamically learns the `charge‑full voltage (V_FULL_CHG)` and the `post‑unplug drop voltage (V_FULL_DIS)`.
+        - Calibrated values are stored in hardware registers, so no recalibration is needed after reboot.
+    - 3.1.5.4 Battery Aging Compensation (FCC)
+        - Automatically fine‑tunes (±0.5%) the Full Charge Capacity (FCC) during deep discharge cycles, adapting to actual battery degradation to avoid overestimating remaining capacity.
+    - 3.1.5.5 Smooth Sleep/Wake Transitions
+        - Resets the algorithm state upon wake‑up and directly reads the hardware coulomb counter value, preventing SOC jumps caused by voltage sag during sleep.
 
 #### 3.1.6 EmulationStation Modifications
 
