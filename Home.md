@@ -143,14 +143,14 @@ Compared to the final release of ArkOS R3XS, ArkOS4Clone adds the following feat
 | Device | Logo | Config Files | Notes |
 |--------|------|--------------|-------|
 | K36S | `480P` | `consoles/k36s/` | Thanks to Mr.Yin |
-| R36T | `480P` | `consoles/k36s/` | Thanks to Mr.Yin |
+| R36T | `480P` | `consoles/r36t/` | Thanks to Mr.Yin |
 | R36T MAX | `720P` | `consoles/r36tmax/` | Thanks to Mr.Yin |
 
 ### Lenovo
 
 | Device | Logo | Config Files | Notes |
 |--------|------|--------------|-------|
-| GO2 | `768P` | `consoles/h7/` | Thanks to Mr.Li |
+| GO2 | `768P` | `consoles/go2/` | Thanks to Mr.Li |
 
 ### MagicX
 
@@ -176,8 +176,8 @@ Compared to the final release of ArkOS R3XS, ArkOS4Clone adds the following feat
 |--------|------|--------------|-------|
 | RG351MP | `480P` | `consoles/rg351mp/` | |
 | RG351P | `320P` | `consoles/rg351p/` | |
-| RG351V Panel 2 | `480P` | `consoles/rg351v/` | |
-| RG351V Panel 2 | `480P` | `consoles/rg351v-v2/` | |
+| RG351V Panel 2 | `480P` | `consoles/rg351v panel1/` | |
+| RG351V Panel 2 | `480P` | `consoles/rg351v panel2/` | |
 
 ### RetroBox
 
@@ -190,47 +190,46 @@ Compared to the final release of ArkOS R3XS, ArkOS4Clone adds the following feat
 | Device | Logo | Config Files | Notes |
 |--------|------|--------------|-------|
 | RGB10 | `320P` | `consoles/rgb10/` | |
-| RGBV10 | `320P` | `consoles/rgbv10/` | |
-| RGB10X | `480P` | `consoles/rgb10x/` | |
+| RGBV10 | `320P` | `consoles/rgbv10/` | thanks 66 |
+| RGB10X | `480P` | `consoles/rgb10x/` | thanks 66 |
 | RGB10MAX1 | `854x480P` | `consoles/rgb10max1/` | |
-| RGB10MAX2 | `854x480P` | `consoles/rgb10max2/` | |
+| RGB10MAX2 | `854x480P` | `consoles/rgb10max2/` | thanks Kyle |
 | RGB20S | `480P` | `consoles/rgb20s/` | |
 
 ### Clone R36s Series
 
 | Device | Logo | Config Files | Notes |
 |--------|------|--------------|-------|
-| Type 1 (With Amplifier) | `480P` | `consoles/r36pro/` | Thanks to XiFan |
-| Type 1 (Without Amplifier) | `480P` | `consoles/hg36/` | |
-| Type 1 (No Amp + Inverted Right Joystick) | `480P` | `consoles/k36/` | |
+| Type 1 (With Amplifier) | `480P` | `consoles/clone type1 amp/` | |
+| Type 1 (Without Amplifier) | `480P` | `consoles/clone type1/` | |
+| Type 1 (No Amp + Invert Right Joystick) | `480P` | `consoles/clone type1 invert/` | |
 | Type 2 (With Amplifier) | `480P` | `consoles/clone type2 amp/` | Thanks to XiFan |
 | Type 2 (Without Amplifier) | `480P` | `consoles/clone type2/` | Thanks to Mr.Li |
 | Type 3 (Panel 1) | `480P` | `consoles/clone type3 panel1/` | Thanks to LangZi |
 | Type 3 (Panel 2) | `480P` | `consoles/clone type3 panel2/` | |
-| Type 4 | `480P` | `consoles/clone type4/` | |
+| Type 3 (Panel 3) | `480P` | `consoles/clone type3 panel3/` | |
 | Type 5 | `480P` | `consoles/clone type5/` | |
 
 ### GameConsole
 
 | Device | Logo | Config Files | Notes |
 |--------|------|--------------|-------|
-| R36H ProMax | `768P` | `consoles/r45h/` | Thanks to Mr.Lang |
-| R40XX | `768P` | `consoles/r40xx/` | Thanks to Mr.Lang |
-| R40XX ProMax | `768P` | `consoles/r46h/` | Thanks to Mr.Lang |
-| R45H | `768P` | `consoles/r45h/` | Thanks to Mr.Lang |
 | R46H | `768P` | `consoles/r46h/` | Thanks to Mr.Lang |
+| R40XX ProMax | `768P` | `consoles/r40xxpromax/` | Thanks to Mr.Lang |
+| R40XX | `768P` | `consoles/r40xx/` | Thanks to Mr.Lang |
+| R36H ProMax | `768P` | `consoles/r36hpromax/` | Thanks to Mr.Lang |
+| R45H | `768P` | `consoles/r45h/` | Thanks to Mr.Lang |
 | R36sPlus | `720P` | `consoles/r36splus/` | Thanks to Mr.Lang |
 | R33s | `480P` | `consoles/r33s/` | |
 | R36s Panel 0 | `480P` | `consoles/origin panel0/` | |
 | R36s Panel 1 | `480P` | `consoles/origin panel1/` | |
 | R36s Panel 2 | `480P` | `consoles/origin panel2/` | |
 | R36s Panel 3 | `480P` | `consoles/origin panel3/` | |
-| R36s Panel 4 | `480P` | `consoles/origin panel4/` | Thanks to 海拉姆电玩 |
-| R36s V22 | `480P` | `consoles/v22 panel4/` | |
-| R36s V30 | `480P` | `consoles/v30 panel4/` | Thanks to 海拉姆电玩 and Mr.Lang |
-| R36XX | `480P` | `consoles/origin panel4/` | Thanks to Mr.Lang |
+| R36s Panel 4 Type 1 | `480P` | `consoles/origin panel4 type1/` | Thanks to 海拉姆电玩 |
+| R36s Panel 4 Type 2 | `480P` | `consoles/origin panel4 type2/` | Thanks to 海拉姆电玩 |
+| R36XX | `480P` | `consoles/r36xx/` | Thanks to Mr.Lang |
 | R36H | `480P` | `consoles/r36h/` | Thanks to Mr.Lang |
-| O30S | `480P` | `consoles/r36h/` | |
+| O30S | `480P` | `consoles/o30s/` | |
 | R50S | `854x480P` | `consoles/r50s/` | Thanks to Mr.Lang |
 | R50H | `720x1280P` | `consoles/r50h/` | Thanks to Mr.Lang |
 
@@ -267,7 +266,7 @@ Compared to the final release of ArkOS R3XS, ArkOS4Clone adds the following feat
 | RF40H | `720P` | `consoles/rf40h/` | Thanks to XiFan |
 | DC35V | `480P` | `consoles/dc35v/` | Thanks to XiFan |
 | DC40V | `720P` | `consoles/dc40v/` | Thanks to XiFan |
-| XF40V | `720P` | `consoles/dc40v/` | Thanks to XiFan |
+| XF40V | `720P` | `consoles/xf40v/` | Thanks to XiFan |
 | XF28 | `480P-1` | `consoles/xf28/` | Thanks to XiFan |
 | R36Max2 | `768P` | `consoles/r36max2/` | Thanks to XiFan |
 | XF45V | `768P` | `consoles/xf45v/` | Thanks to XiFan |
@@ -284,8 +283,8 @@ Compared to the final release of ArkOS R3XS, ArkOS4Clone adds the following feat
 | RX6H | `480P` | `consoles/rx6h/` | Thanks to Mr.Yin |
 | XGB36 (G26) | `480P` | `consoles/xgb36/` | |
 | T16MAX | `720P` | `consoles/t16max/` | |
-| U8 | `480P5-3` | `consoles/u8/` | Thanks to Mr.Yin |
-| U8 V2 | `480P5-3` | `consoles/u8-v2/` | |
+| U8 panel 1 | `480P5-3` | `consoles/u8 panel1/` | Thanks to Mr.Yin |
+| U8 panel 2 | `480P5-3` | `consoles/u8 panel2/` | |
 | RG36 | `480P` | `consoles/rg36/` | |
 | RG36Pro | `480P` | `consoles/rg36pro/` | |
 | R40S | `480P5-3` | `consoles/r40s/` | Thanks to Miss.Ding |
