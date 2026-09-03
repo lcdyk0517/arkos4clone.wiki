@@ -164,6 +164,12 @@ Compared to the final release of ArkOS R3XS, ArkOS4Clone adds the following feat
 |--------|------|--------------|-------|
 | G350 | `480P` | `consoles/g350/` | |
 
+### CoolBoy
+
+| Device | Logo | Config Files | Notes |
+|--------|------|--------------|-------|
+| RS16 | `480P` | `consoles/rs16/` | |
+
 ### Kinhank
 
 | Device | Logo | Config Files | Notes |
